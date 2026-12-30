@@ -14,6 +14,7 @@ const COLUMNS = [
     heading: "Resources",
     links: [
       ["How it works", "/how-it-works"],
+      ["Editing guides", "/guides"],
       ["About", "/about"],
       ["Contact", "/contact"],
     ],

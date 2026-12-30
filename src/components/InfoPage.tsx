@@ -2,13 +2,13 @@ import { useEffect, type ReactNode } from "react";
 import AdSenseIntegration from "./AdSenseIntegration";
 import FooterStrip from "./FooterStrip";
 import TopBar from "./TopBar";
+import { getGuidePage } from "./Guides";
 import type { EngineStatus } from "@/lib/types";
 
-const updated = "December 16, 2026";
+const updated = "December 30, 2026";
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim();
 
 function PageShell({ children }: { children: ReactNode }) {
-  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
   const pageMeta: Record<string, { title: string; description: string }> = {
     "/about": { title: "About SceneShift", description: "Learn about SceneShift, its browser-based AI background editor, features, and privacy-minded image processing." },
     "/how-it-works": { title: "How to Change a Photo Background", description: "Step-by-step instructions, editing tips, export choices, and troubleshooting for the SceneShift AI background changer." },
@@ -17,8 +17,9 @@ function PageShell({ children }: { children: ReactNode }) {
     "/terms": { title: "Terms and Conditions", description: "Review the terms for accessing and using the SceneShift browser-based photo background editor." },
     "/disclaimer": { title: "Disclaimer", description: "Important information about AI background editing results, external services, and advertising on SceneShift." },
   };
-  const meta = pageMeta[path];
   useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+    const meta = pageMeta[path];
     if (!meta) return;
     document.title = `${meta.title} | SceneShift`;
     let description = document.querySelector('meta[name="description"]');
@@ -28,7 +29,7 @@ function PageShell({ children }: { children: ReactNode }) {
       document.head.appendChild(description);
     }
     description.setAttribute("content", meta.description);
-  }, [meta]);
+  }, []);
 
   return (
     <div className="relative flex min-h-screen flex-col">
@@ -131,11 +132,12 @@ export function HowItWorksPage() {
 export function ContactPage() {
   return (
     <PageShell>
-      <PageHeading eyebrow="Contact" title="Get in touch" intro="Send feedback, report a problem with the editor, or ask a question about this website." />
+      <PageHeading eyebrow="Contact" title="Get in touch" intro="Send product feedback, report a reproducible editor problem, or ask a question about privacy or this website. The contact address below is the monitored email configured for this deployment." />
       <section className="panel max-w-2xl p-6 sm:p-8">
         <h2 className="font-display text-xl font-bold text-paper">Email the site maintainer</h2>
         <p className="mt-3 text-sm leading-7 text-muted">For support or privacy requests, contact:</p>
         <p className="mt-2 text-sm"><ContactLink /></p>
+        <p className="mt-4 text-sm leading-7 text-muted">For technical support, include your browser name and version, device type, the steps that led to the problem, and any error message. Do not email private photographs, passwords, payment details, or other sensitive information unless it is essential and you are comfortable sharing it.</p>
         {!contactEmail && <p className="mt-4 rounded-lg border border-warn/30 bg-warn/5 p-3 text-sm leading-6 text-muted">Before publishing, set the <code className="text-paper">VITE_CONTACT_EMAIL</code> environment variable to an email address that you monitor. The address will then appear here as a working email link.</p>}
         {contactEmail && <a className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black hover:bg-zinc-200" href={`mailto:${contactEmail}?subject=SceneShift%20website%20feedback`}>Send an email</a>}
       </section>
@@ -147,12 +149,12 @@ export function PrivacyPage() {
   return (
     <PageShell>
       <PageHeading eyebrow="Legal" title="Privacy Policy" intro="This policy explains what information may be processed when you visit SceneShift, use the background editor, or view advertisements on this website." />
-      <Section title="1. Information processed by the editor"><p>When you select or paste a photo, the browser reads the image so it can create a cutout and render your chosen background. Image processing takes place on your device. SceneShift does not upload the selected photo to a SceneShift application server, and this project does not provide user accounts or a server-side photo library.</p><p>The AI engine and model assets are downloaded on demand from external content-delivery services (including jsDelivr and IMG.LY infrastructure). Your browser necessarily makes network requests to retrieve those resources. The browser may cache downloaded resources according to its own settings.</p></Section>
-      <Section title="2. Information from hosting and service providers"><p>The website is intended to be hosted on Vercel. Vercel and other infrastructure providers may process technical request data, such as IP address, browser/device information, timestamps, and security or diagnostic logs, as part of delivering and protecting the website. Review the provider's own privacy information for its handling of that data.</p><p>The website also loads web fonts from Google Fonts. A request to an external font service may disclose connection information such as your IP address to that provider.</p><p>As shipped, this project does not include a first-party analytics product or a SceneShift account system.</p></Section>
-      <Section title="3. Cookies, advertising, and third-party vendors"><p>SceneShift may display advertisements through Google AdSense after the publisher account and website are approved and the relevant ad code is configured. When Google advertising is active, Google and its advertising partners may use cookies, web beacons, IP addresses, or other identifiers to deliver, measure, limit, and personalise advertising, including based on a user's visits to this website or other websites.</p><p>Third-party vendors, including Google, may use cookies to serve ads based on prior visits. You can manage personalised advertising through <a className="text-white underline underline-offset-4" href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Google Ads Settings</a>. You can also visit <a className="text-white underline underline-offset-4" href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">aboutads.info</a> for additional opt-out information. The availability and effect of these controls depend on your region, browser, and the relevant provider.</p><p>Other advertising vendors or networks may also use cookies or similar technologies if they are enabled in the publisher's advertising settings. Their identities and privacy information should be reviewed in the applicable consent message and provider disclosures.</p></Section>
-      <Section title="4. Consent and regional privacy rights"><p>Where applicable law requires consent for cookies, local storage, or the processing of personal data for advertising, the website operator must obtain the required consent before the relevant technologies are used. For personalised ads shown to users in the European Economic Area, the United Kingdom, or Switzerland, Google requires publishers to use a Google-certified consent management platform (CMP) integrated with the IAB Transparency and Consent Framework. The publisher is responsible for configuring a compliant consent solution for the site's audience and advertising settings.</p><p>Depending on your location, you may have rights to access, correct, delete, restrict, or object to certain processing of personal information. Contact the site maintainer to make a request.</p></Section>
+      <Section title="1. Information processed by the editor"><p>When you select or paste a source photo, the browser reads that file and runs the foreground-segmentation and composition steps on your device. A custom background image selected in the editor is also read by the browser for local composition. This project does not send either selected image to a SceneShift application server, does not provide user accounts, and does not maintain a server-side photo library. The browser may hold image data in memory while the editor is open; refreshing or closing the tab ends the current editor session.</p><p>The browser downloads the editor code and AI model assets on demand from external content-delivery infrastructure, including jsDelivr and IMG.LY services. Those providers receive the technical information normally included in a browser request, such as an IP address, requested resource, browser details, and request time. The browser may cache model files according to its own cache settings.</p></Section>
+      <Section title="2. Information from hosting and service providers"><p>The website is intended to be hosted on Vercel. Vercel and other infrastructure providers may process technical request data, such as IP address, browser/device information, timestamps, and security or diagnostic logs, as part of delivering and protecting the website. Review the provider's own privacy information for its handling of that data.</p><p>The website also loads web fonts from Google Fonts. A request to an external font service may disclose connection information such as your IP address to that provider.</p><p>This release does not include a SceneShift account system, a first-party analytics product, or a first-party server-side photo library. The application does not need a user account to process an image.</p></Section>
+      <Section title="3. Cookies, advertising, and third-party vendors"><p>The production build is configured with a Google AdSense publisher identifier and a responsive ad placement. The AdSense script is requested when the publisher identifier is configured; an ad placement is rendered when an ad-unit slot is also configured. Whether Google actually serves an advertisement depends on the account, site review, ad settings, and Google's ad-delivery systems. When Google advertising is active, Google and its advertising partners may use cookies, IP addresses, device or browser information, and other identifiers to deliver, measure, limit, and personalise advertising, subject to the user's settings and applicable requirements.</p><p>Third-party vendors, including Google, may use cookies to serve ads based on prior visits. You can manage personalised advertising through <a className="text-white underline underline-offset-4" href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Google Ads Settings</a>. You can also visit <a className="text-white underline underline-offset-4" href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">aboutads.info</a> for additional opt-out information. The availability and effect of these controls depend on your region, browser, and the relevant provider.</p><p>This codebase does not currently integrate a separate advertising network. If another advertising, analytics, or measurement provider is added later, this policy should be updated to identify the service and describe its data practices before it is enabled.</p></Section>
+      <Section title="4. Consent and regional privacy rights"><p>The application repository does not include its own cookie-consent banner or consent-management platform. The publisher must configure an appropriate consent solution in AdSense and meet the consent and disclosure requirements that apply to the site's visitors and advertising configuration. For personalised ads in the European Economic Area, the United Kingdom, and Switzerland, Google requires publishers to use a Google-certified consent management platform (CMP) integrated with the IAB Transparency and Consent Framework. Do not enable a personalised-ad configuration for a region until the required consent controls are correctly configured.</p><p>Depending on your location, you may have rights to access, correct, delete, restrict, or object to certain processing of personal information. Contact the site maintainer to make a request.</p></Section>
       <Section title="5. Children's privacy"><p>SceneShift is a general-purpose image editing website and is not intended to be directed to children under 13. The site does not ask users to create accounts or provide their date of birth.</p></Section>
-      <Section title="6. Data security and retention"><p>Photos selected in the editor are handled in the browser session and are not stored on a SceneShift application server. Closing or refreshing the tab clears the current editor session, although downloaded files and browser-cached model resources may remain on your device under your browser's normal behaviour. No website can guarantee absolute security of information transmitted over the internet.</p></Section>
+      <Section title="6. Data security and retention"><p>Photos selected in the editor are handled in the browser session and are not stored on a SceneShift application server by this application. Closing or refreshing the tab clears the current editor session, although downloaded exports and browser-cached model resources may remain on your device under your browser's normal behaviour. Hosting, font, model-delivery, and advertising providers process their own requests under their respective terms and retention practices. No website can guarantee absolute security of information transmitted over the internet.</p></Section>
       <Section title="7. Changes to this policy"><p>This policy may be updated when the website's features, hosting, advertising arrangements, or legal obligations change. The updated date at the top of this page indicates the latest revision.</p></Section>
       <Section title="8. Contact"><p>For privacy questions or requests, contact the site maintainer at <ContactLink />.</p></Section>
       <p className="mt-8 border-t border-line-soft pt-5 text-xs leading-6 text-faint">Related information: <a className="text-white underline underline-offset-4" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data when you use its partners' sites or apps</a>.</p>
@@ -199,6 +201,6 @@ export function getInfoPage(pathname: string) {
     case "/privacy-policy": return <PrivacyPage />;
     case "/terms": return <TermsPage />;
     case "/disclaimer": return <DisclaimerPage />;
-    default: return null;
+    default: return getGuidePage(path);
   }
 }

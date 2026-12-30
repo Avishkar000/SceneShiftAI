@@ -16,6 +16,7 @@ const RAIL_ITEMS = [
   { id: "showcase", label: "3D Engine" },
   { id: "studio", label: "Studio" },
   { id: "workflow", label: "Workflow" },
+  { id: "guides", label: "Guides" },
   { id: "details", label: "Details" },
 ] as const;
 
@@ -326,6 +327,38 @@ export default function Landing({ onFile, busy, uploadInputRef }: Props) {
                   <p className="text-[14.5px] leading-[1.6] text-zinc-400">{row.detail}</p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* -------- Original learning resources -------- */}
+          <section id="guides" className="scroll-mt-24">
+            <h2 className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-medium tracking-[-0.03em] text-white">
+              Practical photo editing guides
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-[14.5px] leading-[1.7] text-zinc-400">
+              Learn how to prepare source images, judge the quality of a cutout, and choose the right export format for the job.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <a href="/guides/product-photo-backgrounds" className="rounded-xl border border-white/[0.08] bg-[#070708] p-5 transition-colors hover:border-white/25">
+                <h3 className="text-[15px] font-medium text-white">Create cleaner product photos</h3>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-zinc-400">Prepare a product image, choose a useful studio backdrop, refine the silhouette, and review the exported file.</p>
+                <span className="mt-3 inline-block text-[13px] text-white underline underline-offset-4">Read product photo guide</span>
+              </a>
+              <a href="/guides/hair-and-fine-edges" className="rounded-xl border border-white/[0.08] bg-[#070708] p-5 transition-colors hover:border-white/25">
+                <h3 className="text-[15px] font-medium text-white">Improve hair and fine edges</h3>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-zinc-400">Understand why fine details are difficult and how contrast, lighting, and gentle refinement help.</p>
+                <span className="mt-3 inline-block text-[13px] text-white underline underline-offset-4">Read edge refinement guide</span>
+              </a>
+              <a href="/guides/transparent-png" className="rounded-xl border border-white/[0.08] bg-[#070708] p-5 transition-colors hover:border-white/25">
+                <h3 className="text-[15px] font-medium text-white">Understand transparent PNGs</h3>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-zinc-400">Learn how transparency works, when PNG is preferable to JPG, and how to check an alpha channel.</p>
+                <span className="mt-3 inline-block text-[13px] text-white underline underline-offset-4">Read PNG export guide</span>
+              </a>
+              <a href="/guides" className="rounded-xl border border-white/[0.08] bg-[#070708] p-5 transition-colors hover:border-white/25">
+                <h3 className="text-[15px] font-medium text-white">Browse all editing guides</h3>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-zinc-400">Explore the full learning library and practical background-editing advice.</p>
+                <span className="mt-3 inline-block text-[13px] text-white underline underline-offset-4">Open guide library</span>
+              </a>
             </div>
           </section>
 
