@@ -2,13 +2,13 @@ import { useEffect, type ReactNode } from "react";
 import AdSenseIntegration from "./AdSenseIntegration";
 import FooterStrip from "./FooterStrip";
 import TopBar from "./TopBar";
+import { getGuidePage } from "./Guides";
 import type { EngineStatus } from "@/lib/types";
 
-const updated = "December 16, 2026";
+const updated = "December 30, 2026";
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim();
 
 function PageShell({ children }: { children: ReactNode }) {
-  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
   const pageMeta: Record<string, { title: string; description: string }> = {
     "/about": { title: "About SceneShift", description: "Learn about SceneShift, its browser-based AI background editor, features, and privacy-minded image processing." },
     "/how-it-works": { title: "How to Change a Photo Background", description: "Step-by-step instructions, editing tips, export choices, and troubleshooting for the SceneShift AI background changer." },
@@ -17,8 +17,9 @@ function PageShell({ children }: { children: ReactNode }) {
     "/terms": { title: "Terms and Conditions", description: "Review the terms for accessing and using the SceneShift browser-based photo background editor." },
     "/disclaimer": { title: "Disclaimer", description: "Important information about AI background editing results, external services, and advertising on SceneShift." },
   };
-  const meta = pageMeta[path];
   useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+    const meta = pageMeta[path];
     if (!meta) return;
     document.title = `${meta.title} | SceneShift`;
     let description = document.querySelector('meta[name="description"]');
@@ -28,7 +29,7 @@ function PageShell({ children }: { children: ReactNode }) {
       document.head.appendChild(description);
     }
     description.setAttribute("content", meta.description);
-  }, [meta]);
+  }, []);
 
   return (
     <div className="relative flex min-h-screen flex-col">
@@ -199,6 +200,6 @@ export function getInfoPage(pathname: string) {
     case "/privacy-policy": return <PrivacyPage />;
     case "/terms": return <TermsPage />;
     case "/disclaimer": return <DisclaimerPage />;
-    default: return null;
+    default: return getGuidePage(path);
   }
 }
