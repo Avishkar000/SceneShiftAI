@@ -53,6 +53,9 @@ export default function TopBar({
           <a href="/how-it-works" className="transition-colors hover:text-white">
             How it works
           </a>
+          <a href="/guides" className="transition-colors hover:text-white">
+            Guides
+          </a>
           <a href="/about" className="transition-colors hover:text-white">
             About
           </a>
